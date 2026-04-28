@@ -2,6 +2,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, ShieldCheck, Search, Zap } from 'lucide-react';
 
+import feat1 from '../../assets/features/feature-1.jpeg';
+import feat2 from '../../assets/features/feature-2.jpeg';
+import feat3 from '../../assets/features/feature-3.jpeg';
+import feat4 from '../../assets/features/feature-4.jpeg';
+
 const features = [
   {
     id: 'context',
@@ -9,6 +14,7 @@ const features = [
     desc: 'Our engine reads the meaning behind experience. It captures the spirit of what candidates did — instantly mapping real-world achievements to your exact job requirements. No more losing great talent to keyword mismatches.',
     icon: <Target />,
     color: 'var(--primary)',
+    img: feat1,
   },
   {
     id: 'bias',
@@ -16,6 +22,7 @@ const features = [
     desc: 'Automatically redacts names, genders, and universities from every resume. Evaluate purely on measurable merit — build diverse teams that actually perform, free from unconscious bias.',
     icon: <ShieldCheck />,
     color: 'var(--accent)',
+    img: feat2,
   },
   {
     id: 'explain',
@@ -23,6 +30,7 @@ const features = [
     desc: "We don't just give a score. Every candidate gets a detailed breakdown — section by section — showing exactly why they matched your role. Full transparency, zero black boxes.",
     icon: <Search />,
     color: 'var(--orange)',
+    img: feat3,
   },
   {
     id: 'map',
@@ -30,6 +38,7 @@ const features = [
     desc: 'Visualize your entire candidate pipeline instantly. See how applicants cluster together based on complete experience profiles, spot hidden gems, and make data-driven hiring decisions.',
     icon: <Zap />,
     color: 'var(--primary)',
+    img: feat4,
   },
 ];
 
@@ -85,7 +94,7 @@ export default function FeaturesSection() {
         </motion.div>
 
         {/* Alternating Feature Cards */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '64px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '80px' }}>
           {features.map((feat, i) => {
             const isEven = i % 2 === 0;
             return (
@@ -94,14 +103,15 @@ export default function FeaturesSection() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: '-60px' }}
+                className="feature-row"
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: isEven ? '40% 60%' : '60% 40%',
-                  gap: '40px',
+                  gridTemplateColumns: isEven ? '45% 1fr' : '1fr 45%',
+                  gap: '60px',
                   alignItems: 'center',
                 }}
               >
-                {/* Image / Visual Side */}
+                {/* Image Side — rendered first for even items */}
                 {isEven && (
                   <motion.div variants={slideFromLeft}>
                     <div style={{
@@ -110,41 +120,20 @@ export default function FeaturesSection() {
                       WebkitBackdropFilter: 'blur(16px)',
                       border: '1px solid rgba(255,255,255,0.5)',
                       borderRadius: 'var(--radius-xl)',
-                      padding: '40px',
-                      minHeight: '320px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      padding: '16px',
                       boxShadow: 'var(--shadow-md)',
-                      position: 'relative',
                       overflow: 'hidden',
                     }}>
-                      {/* Abstract visual */}
-                      <div style={{
-                        position: 'absolute', top: '-30px', right: '-30px',
-                        width: '120px', height: '120px', borderRadius: '50%',
-                        background: feat.color, opacity: 0.08,
-                      }} />
-                      <div style={{
-                        position: 'absolute', bottom: '-20px', left: '-20px',
-                        width: '80px', height: '80px', borderRadius: '50%',
-                        background: feat.color, opacity: 0.06,
-                      }} />
-                      <div style={{
-                        width: '80px', height: '80px', borderRadius: '20px',
-                        background: `linear-gradient(135deg, ${feat.color}20, ${feat.color}10)`,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        marginBottom: '20px',
-                      }}>
-                        {React.cloneElement(feat.icon, { size: 36, color: feat.color })}
-                      </div>
-                      {/* Mini mockup bars */}
-                      <div style={{ width: '80%', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                        <div style={{ height: '8px', borderRadius: '4px', background: `${feat.color}30`, width: '70%' }} />
-                        <div style={{ height: '8px', borderRadius: '4px', background: `${feat.color}20`, width: '100%' }} />
-                        <div style={{ height: '8px', borderRadius: '4px', background: `${feat.color}15`, width: '55%' }} />
-                      </div>
+                      <img
+                        src={feat.img}
+                        alt={feat.title}
+                        style={{
+                          width: '100%',
+                          height: 'auto',
+                          borderRadius: 'var(--radius-lg)',
+                          display: 'block',
+                        }}
+                      />
                     </div>
                   </motion.div>
                 )}
@@ -152,15 +141,15 @@ export default function FeaturesSection() {
                 {/* Text Side */}
                 <motion.div variants={isEven ? slideFromRight : slideFromLeft}>
                   <div style={{
-                    padding: isEven ? '0 0 0 20px' : '0 20px 0 0',
+                    padding: isEven ? '0 0 0 8px' : '0 8px 0 0',
                   }}>
                     <div style={{
-                      width: '48px', height: '48px', borderRadius: '12px',
+                      width: '52px', height: '52px', borderRadius: '14px',
                       background: `${feat.color}15`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      marginBottom: '20px',
+                      marginBottom: '24px',
                     }}>
-                      {React.cloneElement(feat.icon, { size: 24, color: feat.color })}
+                      {React.cloneElement(feat.icon, { size: 26, color: feat.color })}
                     </div>
                     <h3 style={{
                       fontFamily: 'var(--font-heading)',
@@ -182,7 +171,7 @@ export default function FeaturesSection() {
                   </div>
                 </motion.div>
 
-                {/* Image / Visual Side (right position for odd items) */}
+                {/* Image Side — rendered second for odd items */}
                 {!isEven && (
                   <motion.div variants={slideFromRight}>
                     <div style={{
@@ -191,39 +180,20 @@ export default function FeaturesSection() {
                       WebkitBackdropFilter: 'blur(16px)',
                       border: '1px solid rgba(255,255,255,0.5)',
                       borderRadius: 'var(--radius-xl)',
-                      padding: '40px',
-                      minHeight: '320px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      padding: '16px',
                       boxShadow: 'var(--shadow-md)',
-                      position: 'relative',
                       overflow: 'hidden',
                     }}>
-                      <div style={{
-                        position: 'absolute', top: '-30px', left: '-30px',
-                        width: '120px', height: '120px', borderRadius: '50%',
-                        background: feat.color, opacity: 0.08,
-                      }} />
-                      <div style={{
-                        position: 'absolute', bottom: '-20px', right: '-20px',
-                        width: '80px', height: '80px', borderRadius: '50%',
-                        background: feat.color, opacity: 0.06,
-                      }} />
-                      <div style={{
-                        width: '80px', height: '80px', borderRadius: '20px',
-                        background: `linear-gradient(135deg, ${feat.color}20, ${feat.color}10)`,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        marginBottom: '20px',
-                      }}>
-                        {React.cloneElement(feat.icon, { size: 36, color: feat.color })}
-                      </div>
-                      <div style={{ width: '80%', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                        <div style={{ height: '8px', borderRadius: '4px', background: `${feat.color}30`, width: '85%' }} />
-                        <div style={{ height: '8px', borderRadius: '4px', background: `${feat.color}20`, width: '60%' }} />
-                        <div style={{ height: '8px', borderRadius: '4px', background: `${feat.color}15`, width: '90%' }} />
-                      </div>
+                      <img
+                        src={feat.img}
+                        alt={feat.title}
+                        style={{
+                          width: '100%',
+                          height: 'auto',
+                          borderRadius: 'var(--radius-lg)',
+                          display: 'block',
+                        }}
+                      />
                     </div>
                   </motion.div>
                 )}
@@ -235,8 +205,9 @@ export default function FeaturesSection() {
 
       <style>{`
         @media (max-width: 768px) {
-          #features .container > div:last-child > div {
+          .feature-row {
             grid-template-columns: 1fr !important;
+            gap: 32px !important;
           }
         }
       `}</style>
