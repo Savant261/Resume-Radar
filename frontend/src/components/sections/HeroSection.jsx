@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Search, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import heroImg from '../../assets/hero/hero-main.jpeg';
 
 const fadeUp = {
@@ -34,137 +34,82 @@ export default function HeroSection() {
         background: 'var(--orange-bg)', opacity: 0.4, pointerEvents: 'none',
       }} />
 
-      <div className="container" style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gap: '60px',
-        alignItems: 'center',
-      }}>
-        {/* Left Content */}
-        <div>
-          <motion.div
-            initial="hidden" animate="visible" variants={fadeUp} custom={0}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              background: 'var(--primary-bg)', padding: '6px 16px',
-              borderRadius: 'var(--radius-full)', marginBottom: '24px',
-              fontSize: '0.85rem', fontWeight: 600, color: 'var(--primary)',
-            }}
-          >
-            🚀 AI-Powered Resume Screening
-          </motion.div>
-
+      <div className="container">
+        {/* ── Top: Centered Text Content ── */}
+        <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 48px' }}>
           <motion.h1
-            initial="hidden" animate="visible" variants={fadeUp} custom={1}
+            initial="hidden" animate="visible" variants={fadeUp} custom={0}
             style={{
               fontSize: 'clamp(2.5rem, 5vw, 3.75rem)',
               fontFamily: 'var(--font-heading)',
               fontWeight: 700,
-              lineHeight: 1.1,
-              marginBottom: '24px',
+              lineHeight: 1.15,
+              marginBottom: '20px',
               color: 'var(--text-heading)',
             }}
           >
             Build a Job-Winning{' '}
-            <span style={{
-              color: 'var(--primary)',
-              fontStyle: 'italic',
-            }}>
-              Resume
-            </span>{' '}
+            <span style={{ color: 'var(--primary)', fontStyle: 'italic' }}>Resume</span>{' '}
             in Minutes with AI
           </motion.h1>
 
           <motion.p
-            initial="hidden" animate="visible" variants={fadeUp} custom={2}
+            initial="hidden" animate="visible" variants={fadeUp} custom={1}
             style={{
-              fontSize: '1.1rem',
+              fontSize: '1.05rem',
               color: 'var(--text-body)',
               lineHeight: 1.7,
-              maxWidth: '500px',
-              marginBottom: '32px',
+              maxWidth: '540px',
+              margin: '0 auto 32px',
             }}
           >
-            Upload a Job Description and resumes. Our AI reads between the lines to rank
-            candidates by true experience and context, not just exact keyword matches.
+            AI analyzes your experience, skills, and career goals to craft a highly detailed,
+            ATS-friendly resume tailored to your job role.
           </motion.p>
 
-          {/* Search Input */}
+          {/* CTA Button */}
           <motion.div
-            initial="hidden" animate="visible" variants={fadeUp} custom={3}
-            style={{
-              display: 'flex',
-              gap: '0',
-              maxWidth: '480px',
-              marginBottom: '32px',
-            }}
+            initial="hidden" animate="visible" variants={fadeUp} custom={2}
+            style={{ display: 'flex', justifyContent: 'center' }}
           >
-            <div style={{
-              flex: 1,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              padding: '14px 20px',
-              background: 'white',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius-full) 0 0 var(--radius-full)',
-              boxShadow: 'var(--shadow-sm)',
-            }}>
-              <Search style={{ width: '20px', height: '20px', color: 'var(--text-muted)' }} />
-              <input
-                type="text"
-                placeholder="Enter job title or paste JD..."
-                style={{
-                  border: 'none', outline: 'none', width: '100%',
-                  fontFamily: 'var(--font-body)', fontSize: '0.95rem',
-                  color: 'var(--text-heading)', background: 'transparent',
-                }}
-              />
-            </div>
             <button
               style={{
-                display: 'flex', alignItems: 'center', gap: '8px',
-                padding: '14px 28px',
+                display: 'inline-flex', alignItems: 'center', gap: '10px',
+                padding: '14px 32px',
                 background: 'var(--orange)',
                 color: 'white',
                 border: 'none',
-                borderRadius: '0 var(--radius-full) var(--radius-full) 0',
+                borderRadius: 'var(--radius-full)',
                 fontWeight: 600,
-                fontSize: '0.95rem',
+                fontSize: '1rem',
                 cursor: 'pointer',
-                transition: 'background 0.2s',
+                transition: 'background 0.2s, transform 0.2s',
+                boxShadow: 'var(--shadow-md)',
               }}
-              onMouseEnter={(e) => e.target.style.background = 'var(--orange-hover)'}
-              onMouseLeave={(e) => e.target.style.background = 'var(--orange)'}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'var(--orange-hover)';
+                e.currentTarget.style.transform = 'translateY(-2px)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'var(--orange)';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
             >
-              Get Started <ArrowRight size={18} />
+              <ArrowRight size={18} /> Build My Resume
             </button>
-          </motion.div>
-
-          {/* Mini stats */}
-          <motion.div
-            initial="hidden" animate="visible" variants={fadeUp} custom={4}
-            style={{ display: 'flex', gap: '32px' }}
-          >
-            {[
-              { num: '29K+', label: 'Resumes Screened' },
-              { num: '97%', label: 'Accuracy Rate' },
-              { num: '4 min', label: 'Avg. Screen Time' },
-            ].map((s) => (
-              <div key={s.label}>
-                <p style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-heading)', fontFamily: 'var(--font-heading)' }}>{s.num}</p>
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 500 }}>{s.label}</p>
-              </div>
-            ))}
           </motion.div>
         </div>
 
-        {/* Right Image */}
+        {/* ── Bottom: Centered Hero Image ── */}
         <motion.div
-          initial={{ opacity: 0, x: 60, scale: 0.95 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-          style={{ position: 'relative' }}
+          initial={{ opacity: 0, y: 50, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+          style={{
+            position: 'relative',
+            maxWidth: '900px',
+            margin: '0 auto',
+          }}
         >
           <div style={{
             borderRadius: 'var(--radius-xl)',
@@ -177,80 +122,118 @@ export default function HeroSection() {
               alt="Professional reviewing resumes with AI"
               style={{
                 width: '100%',
-                height: '520px',
+                height: 'auto',
+                aspectRatio: '16 / 10',
                 objectFit: 'cover',
                 display: 'block',
               }}
             />
-            {/* Overlay gradient */}
+            {/* Subtle bottom gradient */}
             <div style={{
               position: 'absolute', bottom: 0, left: 0, right: 0,
-              height: '40%',
-              background: 'linear-gradient(transparent, rgba(0,0,0,0.15))',
+              height: '30%',
+              background: 'linear-gradient(transparent, rgba(0,0,0,0.08))',
               pointerEvents: 'none',
             }} />
           </div>
 
-          {/* Floating card: Match Score */}
+          {/* Floating card: Resume Score — top-left */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 0.6 }}
             style={{
-              position: 'absolute', top: '24px', right: '-20px',
+              position: 'absolute', top: '12%', left: '-40px',
               background: 'white', borderRadius: 'var(--radius-lg)',
-              padding: '16px 20px', boxShadow: 'var(--shadow-lg)',
-              minWidth: '180px',
+              padding: '14px 18px', boxShadow: 'var(--shadow-lg)',
+              display: 'flex', alignItems: 'center', gap: '10px',
             }}
           >
-            <p style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px' }}>Resume Match Score</p>
-            <p style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--success)' }}>+42% improvement</p>
+            <div style={{
+              width: '36px', height: '36px', borderRadius: '8px',
+              background: 'var(--orange-bg)', display: 'flex',
+              alignItems: 'center', justifyContent: 'center',
+              fontSize: '0.8rem', fontWeight: 800, color: 'var(--orange)',
+            }}>92%</div>
+            <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-heading)' }}>Resume Score</span>
           </motion.div>
 
-          {/* Floating card: Build Time */}
+          {/* Floating card: Ask AI — left-center */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.3, duration: 0.6 }}
             style={{
-              position: 'absolute', bottom: '100px', left: '-30px',
+              position: 'absolute', bottom: '28%', left: '-30px',
               background: 'white', borderRadius: 'var(--radius-lg)',
-              padding: '16px 20px', boxShadow: 'var(--shadow-lg)',
+              padding: '12px 18px', boxShadow: 'var(--shadow-lg)',
+              display: 'flex', alignItems: 'center', gap: '8px',
             }}
           >
-            <p style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-heading)' }}>Build Time</p>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Under 5 minutes</p>
+            <span style={{ fontSize: '1rem' }}>✨</span>
+            <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-heading)' }}>Ask AI Coach Anything...</span>
           </motion.div>
 
-          {/* Floating card: Interview Callbacks */}
+          {/* Floating card: Skills — right side */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.6, duration: 0.6 }}
             style={{
-              position: 'absolute', bottom: '20px', right: '40px',
+              position: 'absolute', top: '40%', right: '-40px',
               background: 'white', borderRadius: 'var(--radius-lg)',
               padding: '16px 20px', boxShadow: 'var(--shadow-lg)',
+              minWidth: '180px',
             }}
           >
-            <p style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-heading)' }}>Interview Callbacks</p>
-            <p style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--success)' }}>+18% increase</p>
+            <div style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              marginBottom: '12px',
+            }}>
+              <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-heading)' }}>Skills</span>
+              <span style={{
+                fontSize: '0.7rem', fontWeight: 600, color: 'white',
+                background: 'var(--orange)', padding: '4px 10px',
+                borderRadius: 'var(--radius-full)',
+              }}>+ Add Skill</span>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {['Management Skills', 'Analytical Thinking', 'Leadership'].map((skill) => (
+                <div key={skill} style={{
+                  padding: '6px 12px', borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--border)', fontSize: '0.8rem',
+                  color: 'var(--text-body)', fontWeight: 500,
+                }}>{skill}</div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Floating card: Interview Callbacks — bottom right */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.9, duration: 0.6 }}
+            style={{
+              position: 'absolute', bottom: '8%', right: '10%',
+              background: 'white', borderRadius: 'var(--radius-lg)',
+              padding: '14px 18px', boxShadow: 'var(--shadow-lg)',
+            }}
+          >
+            <p style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-heading)' }}>Interview Callbacks</p>
+            <p style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--success)' }}>+18% increase</p>
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Responsive */}
+      {/* Responsive overrides */}
       <style>{`
-        @media (max-width: 968px) {
-          section > .container {
-            grid-template-columns: 1fr !important;
-            gap: 40px !important;
-          }
+        @media (max-width: 768px) {
+          .hero-floating-left { left: -10px !important; }
+          .hero-floating-right { right: -10px !important; }
         }
         @media (max-width: 500px) {
-          section > .container > div:first-child > div:last-child {
-            flex-wrap: wrap;
-            gap: 16px !important;
+          .container > div:last-child > div:not(:first-child) {
+            display: none;
           }
         }
       `}</style>

@@ -26,7 +26,7 @@ export default function CTASection() {
       {/* Overlay */}
       <div style={{
         position: 'absolute', inset: 0,
-        background: 'rgba(255, 255, 255, 0.75)',
+        background: 'rgba(255, 255, 255, 0.55)',
         backdropFilter: 'blur(2px)',
         zIndex: 1,
       }} />
