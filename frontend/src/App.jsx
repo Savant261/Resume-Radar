@@ -5,10 +5,9 @@ import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom
 import PublicLayout from './components/layout/PublicLayout';
 import AppLayout from './components/layout/AppLayout';
 
-// Placeholder Pages (will be built out in later prompts)
+// Pages
 import LandingPage from './pages/LandingPage';
-const LoginPage = () => <div className="min-h-screen flex items-center justify-center"><h2>LoginPage</h2></div>;
-const SignupPage = () => <div className="min-h-screen flex items-center justify-center"><h2>SignupPage</h2></div>;
+import AuthPage from './pages/AuthPage';
 const PricingPage = () => <div className="p-8"><h2>PricingPage</h2></div>;
 const DashboardPage = () => <div><h2>DashboardPage</h2></div>;
 const ScreeningPage = () => <div><h2>ScreeningPage</h2></div>;
@@ -28,8 +27,8 @@ function App() {
       <Routes>
         {/* Full screen routes */}
         <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/login" element={<AuthPage />} />
+        <Route path="/signup" element={<AuthPage />} />
 
         {/* Public Routes with standard Navbar */}
         <Route element={<PublicLayout><OutletWrapper /></PublicLayout>}>
