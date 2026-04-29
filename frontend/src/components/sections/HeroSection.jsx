@@ -40,7 +40,7 @@ export default function HeroSection() {
           <motion.h1
             initial="hidden" animate="visible" variants={fadeUp} custom={0}
             style={{
-              fontSize: 'clamp(2.5rem, 5vw, 3.75rem)',
+              fontSize: 'clamp(1.25rem, 3.5vw, 3.15rem)',
               fontFamily: 'var(--font-heading)',
               fontWeight: 700,
               lineHeight: 1.15,
